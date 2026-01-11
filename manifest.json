@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "No For You Tab",
+  "version": "1.0.0",
+  "description": "Hides the 'For you' tab on X.com (Twitter) and shows only 'Following'",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*",
+    "https://mobile.twitter.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*",
+        "https://mobile.twitter.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "No For You Tab"
+  }
+}
+
